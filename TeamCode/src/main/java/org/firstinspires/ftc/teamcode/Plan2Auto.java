@@ -445,7 +445,3 @@ public class Plan2Auto extends OpMode
 
         return (driveTimer.seconds() > holdSeconds);
     } }
-
-/*
-My name is Millan
- */

@@ -63,8 +63,8 @@ public class BioBuzzStarterBotTeleop extends OpMode {
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
-    /* private Servo thumbsServo = null;*/
-    private Servo armServo = null;
+    private Servo thumbsServo = null;
+    private CRServo armServo = null;
 
     /*
      * These two variables are used to control the velocity of the launcher motor.
@@ -108,8 +108,8 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         windmillServo = hardwareMap.get(CRServo.class, "windmill");
         leftIntakeServo = hardwareMap.get(CRServo.class, "left_intake_servo");
         rightIntakeServo = hardwareMap.get(CRServo.class, "right_intake_servo");
-        /* thumbsServo = hardwareMap.get(Servo.class, "thumbs_servo");*/
-        armServo = hardwareMap.get(Servo.class, "arm_servo");
+        thumbsServo = hardwareMap.get(Servo.class, "thumbs_servo");
+        armServo = hardwareMap.get(CRServo.class, "arm_servo");
         /*
          * To drive forward, most robots need the motor on one side to be reversed,
          * because the axles point in opposite directions. Pushing the left stick forward
@@ -147,9 +147,7 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         leftIntakeServo.setPower(0);
         rightIntakeServo.setPower(0);
         windmillServo.setPower(0);
-        //thumbsServo.setPower(0);
-        //armServo.
-
+        armServo.setPower(0);
         /*
          * Much like our drivetrain motors, we set the right intake servo to reverse so that both
          * servos work to pull elements into the intake.
@@ -279,17 +277,24 @@ public class BioBuzzStarterBotTeleop extends OpMode {
         }
 
         if (gamepad2.x) {
-            armServo.setPosition(0.65);
+            armServo.setPower(1);
+
         } else {
-            armServo.setPosition(0);
+            armServo.setPower(0);
         }
 
-        /*if(gamepad2.y){
+        if (gamepad2.a) {
+            armServo.setPower(-0.65);
+
+        } else {
+            armServo.setPower(0);
+        }
+        if(gamepad2.y){
             thumbsServo.setPosition(1);
         }
         else {
             thumbsServo.setPosition(0);
-        }*/
+        }
 
         /* Alexa, Seaweed, and Millan da CYBERvillain are supa cool
          */

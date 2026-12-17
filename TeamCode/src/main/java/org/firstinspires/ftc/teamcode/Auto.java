@@ -286,7 +286,7 @@ public class Auto extends OpMode
             case BACKWARD2:
                 leftDrive.setPower(-.5);
                 rightDrive.setPower(-.5);
-                if(autoTimer.seconds() > .9) {
+                if(autoTimer.seconds() > 5.8) {
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;

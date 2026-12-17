@@ -1,3 +1,4 @@
+// Milano da CYBERvillan, Chef Seaweed, and Lex r really cool and amazing coders and stuff.
 
 /*   MIT License
  *   Copyright (c) [2026] [Base 10 Assets, LLC]
@@ -205,7 +206,7 @@ public class BB2Teleop extends OpMode {
          * both motors work to rotate the robot. Combinations of these inputs can be used to create
          * more complex maneuvers.
          */
-        arcadeDrive(-gamepad1.left_stick_y, gamepad1.right_stick_x);
+        arcadeDrive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.a, gamepad1.right_stick_x);
 
         /*
          * Set the intake power variable to equal the right trigger, minus the left trigger.
@@ -214,7 +215,7 @@ public class BB2Teleop extends OpMode {
          * the right trigger further. It's occasionally helpful to be able to reverse the intake,
          * so we also factor in the left trigger. If the left trigger is fully depressed,
          * the intakePower variable will be -1. If the right trigger is fully depressed, the variable
-         * will be 1. If the driver pulls both triggers, the intake will remain off.
+         * will be 1. If the driver pulls both triggers, the intake will remain off.e
          * We use this technique (creating a variable, and setting it to our control inputs) to
          * allow us to avoid setting the same motors/servos power more than once per loop. That can
          * create erratic behavior.
@@ -241,9 +242,12 @@ public class BB2Teleop extends OpMode {
         /*
          * Show motor powers on the Driver Station via telemetry.
          */
-        telemetry.addData("Motors", "left (%.2f), right (%.2f)", backLeftPower, frontRightPower, backRightPower, frontLeftPower);
+        telemetry.addData("Back Motors", "left (%.2f), right (%.2f)", backLeftPower, backRightPower);
         telemetry.addLine();
-
+        telemetry.addData("Front Motors", "left (%.2f), right (%.2f)", frontLeftPower, frontRightPower);
+        telemetry.addLine();
+        telemetry.addData("Joystick", "LY (%.2f), LX (%.2f), RX (%.2f)",gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x );
+        telemetry.addLine();
     }
 
     /*
@@ -253,11 +257,19 @@ public class BB2Teleop extends OpMode {
     public void stop() {
     }
 
-    void arcadeDrive(double forward, double rotate) {
-        backLeftPower = forward + rotate;
-        frontRightPower = forward - rotate;
-        backRightPower = forward - rotate;
-        frontLeftPower = forward + rotate;
+    void arcadeDrive(double forward, double strafe, boolean strafe_mode, double rotate) {
+        if (strafe_mode) {
+            backLeftPower = -strafe;
+            frontRightPower = -strafe;
+            frontLeftPower = strafe;
+            backRightPower = strafe;
+        }
+        else {
+            backLeftPower = forward + rotate;
+            frontRightPower = forward - rotate;
+            backRightPower = forward - rotate;
+            frontLeftPower = forward + rotate;
+        }
 
 
         /*
@@ -293,7 +305,8 @@ public class BB2Teleop extends OpMode {
          */
         if (gamepad2.right_bumper /* & launcher.getVelocity() > LAUNCHER_MIN_VELOCITY*/) {
         //    windmillServo.setPower(1);
-            intakePower += 1;
+            intakePower += 0.5;
+            // this is the same as writing intakePower = intakePower + 0.5
         } else {
         //    windmillServo.setPower(0);
         }
@@ -313,4 +326,5 @@ public class BB2Teleop extends OpMode {
 
         /* A tomato, Seaweed, and Milano are supa cool
          */
-    }}
+    }
+}

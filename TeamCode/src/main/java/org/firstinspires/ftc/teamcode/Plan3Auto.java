@@ -275,23 +275,23 @@ public class Plan3Auto extends OpMode
                     autonomousState = AutonomousState.MOVE;
                 }
                 break;
-            case MOVE:
+            /* case MOVE:
                 leftDrive.setPower(-.5);
                 rightDrive.setPower(-.5);
-                if(autoTimer.seconds() >.3) {
+                if(autoTimer.seconds() > 2) {
                     autoTimer.reset();
                     autonomousState = AutonomousState.TURN;
                 }
-                break;
+                break; */
             case TURN:
                 leftDrive.setPower(0.5);
                 rightDrive.setPower(-0.5);
-                if (autoTimer.seconds() > .45) {
+                if (autoTimer.seconds() > .75) {
                     autoTimer.reset();
                     autonomousState =  AutonomousState.MOVE2;
                 }
                 break;
-            case MOVE2:
+           /* case MOVE2:
                 leftDrive.setPower(.5);
                 rightDrive.setPower(.5);
                 if (autoTimer.seconds() > 3) {
@@ -300,13 +300,20 @@ public class Plan3Auto extends OpMode
                 else {
                     intake.setPower(0);
                 }
+                if(autoTimer.seconds() > 3.7){
+                    intake.setPower(0+.5);
+                }
                 if(autoTimer.seconds() > 3.7) {
                     autoTimer.reset();
                     autonomousState = AutonomousState.GARDEN_UBER;
                 }
                 break;
             case GARDEN_UBER:
-                leftDrive.setPower()
+                leftDrive.setPower(-.5);
+                rightDrive.setPower(-.5);
+                if (autoTimer.seconds() > 2.5) {
+                    autoTimer.reset();
+                } */
 
 
 
